@@ -9,6 +9,7 @@ export type Job = {
   status: JobStatus;
   date: string; // ISO yyyy-mm-dd
   notes?: string;
+  followUpDate?: string; // ISO yyyy-mm-dd
   location?: string;
   link?: string;
 };
@@ -16,12 +17,12 @@ export type Job = {
 const STORAGE_KEY = "applyflow.jobs.v1";
 
 const seed: Job[] = [
-  { id: "1", company: "Linear", role: "Senior Frontend Engineer", status: "Interview", date: "2026-04-22", location: "Remote", notes: "Loved the product demo. Round 2 next week." },
-  { id: "2", company: "Vercel", role: "Product Engineer", status: "Applied", date: "2026-04-25", location: "Remote" },
+  { id: "1", company: "Linear", role: "Senior Frontend Engineer", status: "Interview", date: "2026-04-22", location: "Remote", notes: "Loved the product demo. Round 2 next week.", followUpDate: "2026-04-30" },
+  { id: "2", company: "Vercel", role: "Product Engineer", status: "Applied", date: "2026-04-25", location: "Remote", followUpDate: "2026-05-01" },
   { id: "3", company: "Figma", role: "Design Engineer", status: "Accepted", date: "2026-04-10", location: "San Francisco", notes: "Offer signed!" },
-  { id: "4", company: "Stripe", role: "Full-Stack Engineer", status: "Rejected", date: "2026-03-30", location: "Dublin" },
+  { id: "4", company: "Stripe", role: "Full-Stack Engineer", status: "Rejected", date: "2026-03-30", location: "Dublin", followUpDate: "2026-04-02" },
   { id: "5", company: "Notion", role: "Software Engineer", status: "Interview", date: "2026-04-18", location: "Remote" },
-  { id: "6", company: "Anthropic", role: "Frontend Engineer, Claude", status: "Applied", date: "2026-04-27", location: "San Francisco" },
+  { id: "6", company: "Anthropic", role: "Frontend Engineer, Claude", status: "Applied", date: "2026-04-27", location: "San Francisco", followUpDate: "2026-04-29" },
 ];
 
 let state: Job[] = [];

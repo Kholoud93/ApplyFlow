@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Job } from "@/data/jobs-store";
+import { ReminderBadge } from "@/components/ReminderBadge";
 import { StatusBadge } from "./status-badge";
 
 function formatDate(iso: string) {
@@ -61,7 +62,12 @@ export function JobTable({ jobs }: { jobs: Job[] }) {
                     </Link>
                   </td>
                   <td className="px-5 py-4 text-sm text-foreground/80">{job.role}</td>
-                  <td className="px-5 py-4"><StatusBadge status={job.status} /></td>
+                  <td className="px-5 py-4">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <StatusBadge status={job.status} />
+                      <ReminderBadge followUpDate={job.followUpDate} />
+                    </div>
+                  </td>
                   <td className="px-5 py-4 text-sm tabular-nums text-muted-foreground">{formatDate(job.date)}</td>
                   <td className="px-5 py-4 text-right">
                     <Link
@@ -103,7 +109,10 @@ export function JobTable({ jobs }: { jobs: Job[] }) {
                     <StatusBadge status={job.status} />
                   </div>
                   <p className="mt-0.5 text-sm text-muted-foreground truncate">{job.role}</p>
-                  <p className="mt-1 text-xs tabular-nums text-muted-foreground">{formatDate(job.date)}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <p className="text-xs tabular-nums text-muted-foreground">{formatDate(job.date)}</p>
+                    <ReminderBadge followUpDate={job.followUpDate} />
+                  </div>
                 </div>
               </Link>
             </motion.div>

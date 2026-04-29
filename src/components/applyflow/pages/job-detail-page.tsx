@@ -9,6 +9,7 @@ import { deleteJob, updateJob, useJobs } from "@/data/jobs-store";
 import { PageShell } from "@/components/applyflow/page-shell";
 import { StatusBadge } from "@/components/applyflow/status-badge";
 import { JobForm } from "@/components/applyflow/job-form";
+import { ReminderBadge } from "@/components/ReminderBadge";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -61,6 +62,7 @@ export function JobDetailPage({ id }: { id: string }) {
               <p className="mt-1 text-base text-muted-foreground">{job.role}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <StatusBadge status={job.status} />
+                <ReminderBadge followUpDate={job.followUpDate} />
                 {job.location && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 text-xs text-muted-foreground">
                     <MapPin className="h-3 w-3" /> {job.location}
@@ -91,6 +93,7 @@ export function JobDetailPage({ id }: { id: string }) {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <Detail label="Date applied" value={formatDate(job.date)} />
           <Detail label="Status" value={job.status} />
+          {job.followUpDate && <Detail label="Follow-up date" value={formatDate(job.followUpDate)} />}
           {job.link && (
             <a
               href={job.link}

@@ -16,6 +16,7 @@ export function JobForm({ initial, submitLabel = "Add application", onSubmit, on
   const [role, setRole] = useState(initial?.role ?? "");
   const [status, setStatus] = useState<JobStatus>((initial?.status as JobStatus) ?? "Applied");
   const [date, setDate] = useState(initial?.date ?? today);
+  const [followUpDate, setFollowUpDate] = useState(initial?.followUpDate ?? "");
   const [location, setLocation] = useState(initial?.location ?? "");
   const [link, setLink] = useState(initial?.link ?? "");
   const [notes, setNotes] = useState(initial?.notes ?? "");
@@ -29,7 +30,16 @@ export function JobForm({ initial, submitLabel = "Add application", onSubmit, on
     if (!date) errs.date = "Required";
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
-    onSubmit({ company: company.trim(), role: role.trim(), status, date, location: location.trim() || undefined, link: link.trim() || undefined, notes: notes.trim() || undefined });
+    onSubmit({
+      company: company.trim(),
+      role: role.trim(),
+      status,
+      date,
+      followUpDate: followUpDate || undefined,
+      location: location.trim() || undefined,
+      link: link.trim() || undefined,
+      notes: notes.trim() || undefined,
+    });
   }
 
   const inputCls = "h-11 w-full rounded-xl border border-border bg-card px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20";
@@ -58,6 +68,10 @@ export function JobForm({ initial, submitLabel = "Add application", onSubmit, on
           <label className={labelCls}>Date applied *</label>
           <input type="date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} />
           {errors.date && <p className="mt-1 text-xs text-destructive">{errors.date}</p>}
+        </div>
+        <div>
+          <label className={labelCls}>Follow-up date</label>
+          <input type="date" className={inputCls} value={followUpDate} onChange={(e) => setFollowUpDate(e.target.value)} />
         </div>
         <div>
           <label className={labelCls}>Location</label>
