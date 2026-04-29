@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="16" fill="#E65F2B" />
+  <path
+    d="M18 24C18 20.6863 20.6863 18 24 18H40C43.3137 18 46 20.6863 46 24V42C46 45.3137 43.3137 48 40 48H24C20.6863 48 18 45.3137 18 42V24Z"
+    fill="#FFF5F0"
+    fill-opacity="0.92"
+  />
+  <path
+    d="M24 29C24 27.8954 24.8954 27 26 27H38C39.1046 27 40 27.8954 40 29V37C40 38.1046 39.1046 39 38 39H26C24.8954 39 24 38.1046 24 37V29Z"
+    fill="#E65F2B"
+  />
+  <rect x="20" y="22" width="24" height="3" rx="1.5" fill="#E65F2B" fill-opacity="0.7" />
+</svg>
