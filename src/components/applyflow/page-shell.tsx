@@ -2,11 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Plus } from "lucide-react";
+import { Briefcase, CalendarDays, KanbanSquare, LayoutDashboard, Plus } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  const links = [
+    { href: "/", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/calendar", label: "Calendar", icon: CalendarDays },
+    { href: "/board", label: "Board", icon: KanbanSquare },
+  ];
+
+  function isActive(href: string) {
+    if (href === "/") return path === "/" || path === "/jobs";
+    return path === href;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-md">
@@ -20,6 +31,26 @@ export function PageShell({ children }: { children: React.ReactNode }) {
               <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Job tracker</p>
             </div>
           </Link>
+
+          <nav className="hidden items-center gap-1 lg:flex">
+            {links.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+                    isActive(item.href)
+                      ? "border-primary/30 bg-primary/10 text-primary"
+                      : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           <div className="flex items-center gap-2">
             <Link

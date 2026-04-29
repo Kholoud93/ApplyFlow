@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { CalendarDays, KanbanSquare } from "lucide-react";
 import { useJobs } from "@/data/jobs-store";
 import { PageShell } from "@/components/applyflow/page-shell";
 import { StatsCards } from "@/components/applyflow/stats-cards";
@@ -44,6 +46,20 @@ export function DashboardPage() {
         <p className="mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
           Track applications, interviews, and outcomes — all in one calm, focused workspace.
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Link
+            href="/calendar"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:border-primary/40"
+          >
+            <CalendarDays className="h-3.5 w-3.5" /> Calendar view
+          </Link>
+          <Link
+            href="/board"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:border-primary/40"
+          >
+            <KanbanSquare className="h-3.5 w-3.5" /> Board view
+          </Link>
+        </div>
       </motion.section>
 
       <section className="mb-8">
