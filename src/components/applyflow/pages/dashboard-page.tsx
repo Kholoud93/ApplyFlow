@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useJobs } from "@/data/jobs-store";
@@ -7,17 +8,7 @@ import { StatsCards } from "@/components/applyflow/stats-cards";
 import { Filters, type SortDir, type StatusFilter } from "@/components/applyflow/filters";
 import { JobTable } from "@/components/applyflow/job-table";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-  head: () => ({
-    meta: [
-      { title: "Dashboard — ApplyFlow" },
-      { name: "description", content: "Track every job application, interview, and offer in one focused dashboard." },
-    ],
-  }),
-});
-
-function Index() {
+export function DashboardPage() {
   const jobs = useJobs();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<StatusFilter>("All");
@@ -61,9 +52,12 @@ function Index() {
 
       <section className="space-y-4">
         <Filters
-          search={search} onSearch={setSearch}
-          status={status} onStatus={setStatus}
-          sort={sort} onSort={setSort}
+          search={search}
+          onSearch={setSearch}
+          status={status}
+          onStatus={setStatus}
+          sort={sort}
+          onSort={setSort}
         />
         <JobTable jobs={filtered} />
       </section>

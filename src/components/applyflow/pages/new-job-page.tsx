@@ -1,26 +1,20 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { addJob } from "@/data/jobs-store";
 import { PageShell } from "@/components/applyflow/page-shell";
 import { JobForm } from "@/components/applyflow/job-form";
 
-export const Route = createFileRoute("/new")({
-  component: NewJobPage,
-  head: () => ({
-    meta: [
-      { title: "Add application — ApplyFlow" },
-      { name: "description", content: "Log a new job application." },
-    ],
-  }),
-});
+export function NewJobPage() {
+  const router = useRouter();
 
-function NewJobPage() {
-  const navigate = useNavigate();
   return (
     <PageShell>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back to dashboard
         </Link>
         <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">New application</h1>
@@ -31,9 +25,9 @@ function NewJobPage() {
             submitLabel="Add application"
             onSubmit={(data) => {
               const job = addJob(data);
-              navigate({ to: "/jobs/$id", params: { id: job.id } });
+              router.push(`/jobs/${job.id}`);
             }}
-            onCancel={() => navigate({ to: "/" })}
+            onCancel={() => router.push("/")}
           />
         </div>
       </motion.div>

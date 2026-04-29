@@ -1,4 +1,7 @@
-import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, ExternalLink, MapPin, Pencil, Trash2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,48 +10,19 @@ import { PageShell } from "@/components/applyflow/page-shell";
 import { StatusBadge } from "@/components/applyflow/status-badge";
 import { JobForm } from "@/components/applyflow/job-form";
 
-export const Route = createFileRoute("/jobs/$id")({
-  component: JobDetailPage,
-  head: () => ({
-    meta: [
-      { title: "Application — ApplyFlow" },
-      { name: "description", content: "Application details." },
-    ],
-  }),
-  errorComponent: ({ error, reset }) => {
-    const router = useRouter();
-    return (
-      <PageShell>
-        <div className="rounded-2xl border border-border bg-card p-8 text-center">
-          <h2 className="font-display text-xl font-semibold">Something went wrong</h2>
-          <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
-          <button
-            onClick={() => { router.invalidate(); reset(); }}
-            className="mt-4 inline-flex h-10 items-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground"
-          >Try again</button>
-        </div>
-      </PageShell>
-    );
-  },
-  notFoundComponent: () => (
-    <PageShell>
-      <div className="rounded-2xl border border-border bg-card p-8 text-center">
-        <h2 className="font-display text-xl font-semibold">Application not found</h2>
-        <Link to="/" className="mt-4 inline-flex h-10 items-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground">Back to dashboard</Link>
-      </div>
-    </PageShell>
-  ),
-});
-
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  return new Date(iso).toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
-function JobDetailPage() {
-  const { id } = Route.useParams();
+export function JobDetailPage({ id }: { id: string }) {
   const jobs = useJobs();
   const job = jobs.find((j) => j.id === id);
-  const navigate = useNavigate();
+  const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -58,7 +32,12 @@ function JobDetailPage() {
         <div className="rounded-2xl border border-border bg-card p-8 text-center">
           <h2 className="font-display text-xl font-semibold">Application not found</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">It may have been deleted.</p>
-          <Link to="/" className="mt-4 inline-flex h-10 items-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground">Back to dashboard</Link>
+          <Link
+            href="/"
+            className="mt-4 inline-flex h-10 items-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground"
+          >
+            Back to dashboard
+          </Link>
         </div>
       </PageShell>
     );
@@ -67,7 +46,7 @@ function JobDetailPage() {
   return (
     <PageShell>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back to dashboard
         </Link>
 
@@ -112,7 +91,12 @@ function JobDetailPage() {
           <Detail label="Date applied" value={formatDate(job.date)} />
           <Detail label="Status" value={job.status} />
           {job.link && (
-            <a href={job.link} target="_blank" rel="noreferrer" className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/30 sm:col-span-2">
+            <a
+              href={job.link}
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/30 sm:col-span-2"
+            >
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Job link</p>
               <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                 {job.link} <ExternalLink className="h-3.5 w-3.5" />
@@ -153,23 +137,37 @@ function JobDetailPage() {
         <AnimatePresence>
           {confirmDelete && (
             <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/30 p-4 backdrop-blur-sm"
               onClick={() => setConfirmDelete(false)}
             >
               <motion.div
-                initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.96, opacity: 0 }}
+                initial={{ scale: 0.96, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.96, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-2xl"
               >
                 <h3 className="font-display text-lg font-semibold">Delete this application?</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">This action cannot be undone.</p>
                 <div className="mt-5 flex justify-end gap-2">
-                  <button onClick={() => setConfirmDelete(false)} className="h-10 rounded-xl border border-border bg-card px-4 text-sm font-medium hover:border-primary/50">Cancel</button>
                   <button
-                    onClick={() => { deleteJob(job.id); navigate({ to: "/" }); }}
+                    onClick={() => setConfirmDelete(false)}
+                    className="h-10 rounded-xl border border-border bg-card px-4 text-sm font-medium hover:border-primary/50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={() => {
+                      deleteJob(job.id);
+                      router.push("/");
+                    }}
                     className="h-10 rounded-xl bg-destructive px-4 text-sm font-semibold text-destructive-foreground hover:opacity-90"
-                  >Delete</button>
+                  >
+                    Delete
+                  </button>
                 </div>
               </motion.div>
             </motion.div>
