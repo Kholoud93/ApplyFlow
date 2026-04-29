@@ -11,11 +11,12 @@ import { StatusBadge } from "@/components/applyflow/status-badge";
 import { JobForm } from "@/components/applyflow/job-form";
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, {
+  return new Date(iso).toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
